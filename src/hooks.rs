@@ -1,13 +1,12 @@
 //! MinHook detour for `load_level` in sinking_star.exe.
 
 use std::ffi::c_void;
-use std::fs::OpenOptions;
-use std::io::Write;
 use std::sync::OnceLock;
 
 use minhook::MinHook;
 
 use crate::ap_state::with_state;
+use crate::logger::log_line;
 use crate::scanner::find_load_level_address;
 
 /// Jai `string` ABI representation: 16 bytes `{ count: i64, data: *const u8 }`.
@@ -31,16 +30,6 @@ impl JaiString {
 type LoadLevelFn = unsafe extern "C" fn(*mut c_void, *mut c_void, *const JaiString, u8);
 
 static ORIG_LOAD_LEVEL: OnceLock<LoadLevelFn> = OnceLock::new();
-
-pub fn log_line(msg: &str) {
-    if let Ok(mut f) = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open("sinking_star_ap.log")
-    {
-        let _ = writeln!(f, "[SinkingStarAP] {msg}");
-    }
-}
 
 fn is_internal_level(name: &str) -> bool {
     name == "overworld"

@@ -2,6 +2,7 @@
 
 mod ap_state;
 mod hooks;
+mod logger;
 mod scanner;
 mod winmm_proxy;
 

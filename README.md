@@ -9,7 +9,7 @@ Native Rust proxy DLL (`winmm.dll`) for **Order of the Sinking Star**, designed 
 - A `MinHook` detour on `load_level` hot-reloads `ap_state.json` from the active campaign's save folder and:
   - redirects puzzle loads according to `portal_to_level` (`puzzle_shuffle`);
   - optionally blocks entry into locked puzzles when `enforce_locks` is enabled and the puzzle is not yet in `unlocked_puzzles`;
-  - writes diagnostic output to `sinking_star_ap.log` in the game directory.
+  - writes rotating session logs to `archipelago/{1..20}.log` in the game directory (overwriting the oldest file once all 20 slots are used).
 
 ## Platform & Architecture Notes
 - **Target Architecture:** The mod must match the architecture of `sinking_star.exe` (`x86_64` on PC).
@@ -28,6 +28,6 @@ cargo build --release --target x86_64-pc-windows-msvc
 ## Installation
 1. Copy the compiled `winmm.dll` from `target/x86_64-pc-windows-msvc/release/winmm.dll` (or `target/release/winmm.dll`) into your **Order of the Sinking Star** game directory next to `sinking_star.exe`.
 2. Start a fresh campaign in the game and connect the Archipelago client.
-3. Check `sinking_star_ap.log` in the game directory to verify that the `load_level` hook initialized cleanly.
+3. Check `archipelago/1.log` (up to `20.log`) in the game directory to verify that the `load_level` hook initialized cleanly.
 
 To disable the mod, simply remove or rename `winmm.dll` in the game directory.
